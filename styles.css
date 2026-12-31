@@ -665,14 +665,30 @@
       cursor: grabbing;
     }
 
+    .book-stage[data-annotation-mode="true"] {
+      cursor: crosshair;
+    }
+
     .book-page {
       height: 100%;
       min-height: 0;
       overflow: hidden;
       padding: clamp(24px, 5vw, 58px) clamp(20px, 5vw, 62px) 25px;
+      isolation: isolate;
+    }
+
+    .page-annotations {
+      position: absolute;
+      inset: 0;
+      z-index: 2;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
     }
 
     .page-copy {
+      position: relative;
+      z-index: 1;
       font-family: var(--sans);
       font-size: var(--reading-size);
       font-weight: 400;
@@ -752,6 +768,8 @@
     .page-number {
       align-self: center;
       flex: 0 0 auto;
+      position: relative;
+      z-index: 1;
       min-height: 1.5em;
       margin-top: 8px;
       color: #a6a18f;
@@ -895,6 +913,11 @@
       color: #476b53;
     }
 
+    .action-toggle:disabled {
+      cursor: not-allowed;
+      opacity: .45;
+    }
+
     .action-toggle:hover,
     .edit-action:hover {
       color: var(--green);
@@ -1003,6 +1026,24 @@
     .enter-reader:focus-visible {
       outline: 3px solid #b9d0be;
       outline-offset: 3px;
+    }
+
+    .reader-notice {
+      position: fixed;
+      top: 16px;
+      left: 50%;
+      z-index: 10;
+      max-width: min(460px, calc(100vw - 28px));
+      padding: 10px 16px;
+      transform: translateX(-50%);
+      border: 1px solid #ead9c6;
+      border-radius: 999px;
+      background: #fff5e9;
+      box-shadow: 0 5px 16px rgba(65, 55, 37, .12);
+      color: #765c43;
+      font-size: 12px;
+      text-align: center;
+      pointer-events: none;
     }
 
     @media (max-width: 600px) {

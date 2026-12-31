@@ -33,6 +33,32 @@
 
       <div class="reader-actions" data-corner="bottom-right">
         <div class="action-menu" id="actionMenu" hidden>
+          <button class="action-toggle" id="annotationButton" type="button"
+            aria-label="Bật chế độ viết ghi chú" title="Viết ghi chú" aria-pressed="false">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="m14 5 5 5M4 20l4.2-.8L19 8.4a2.1 2.1 0 0 0-3-3L5.2 16.2 4 20Z" />
+            </svg>
+          </button>
+          <button class="action-toggle" id="eraserButton" type="button" aria-label="Bật hoặc tắt tẩy"
+            title="Tẩy" aria-pressed="false" hidden>
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="m7 20 12-12a2.8 2.8 0 0 0-4-4L3 16a2.8 2.8 0 0 0 4 4Z" />
+              <path d="m14 7 5 5M8 20h13" />
+            </svg>
+          </button>
+          <button class="action-toggle" id="undoAnnotationButton" type="button" aria-label="Hoàn tác nét vẽ gần nhất"
+            title="Hoàn tác" disabled hidden>
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M3 7v6h6" />
+              <path d="M5 13a8 8 0 1 0 2-5.3L3 13" />
+            </svg>
+          </button>
+          <button class="action-toggle" id="clearAnnotationButton" type="button" aria-label="Xóa ghi chú trên hai trang"
+            title="Xóa ghi chú" disabled hidden>
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M3 6h18M8 6V4h8v2m3 0-.8 14H5L4 6m5 4v6m6-6v6" />
+            </svg>
+          </button>
           <button class="action-toggle" id="furiganaButton" type="button" aria-label="Bật hoặc tắt Furigana"
             title="Furigana" aria-pressed="true">
             <svg viewBox="0 0 24 24" aria-hidden="true">
@@ -77,6 +103,7 @@
           </svg>
         </button>
       </div>
+      <div class="reader-notice" id="readerNotice" role="status" aria-live="polite" hidden></div>
     </main>
   </div>
 
