@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#f6f5f0">
+  <title>Kotoba — Japanese Reading Studio</title>
+  <link rel="stylesheet" href="./assets/fonts/mochiy-pop-p-one/index.css">
+  <link rel="stylesheet" href="./styles.css">
+</head>
+
+<body>
+  <div class="app-shell">
+    <main class="input-screen" id="inputScreen">
+      <form class="input-form" id="inputForm">
+        <textarea class="text-input" id="sourceText" lang="ja" spellcheck="false" aria-label="Nội dung tiếng Nhật"
+          placeholder="ここに日本語の文章を入力"></textarea>
+        <p class="input-error" id="inputError" role="status" hidden></p>
+        <button class="enter-reader" type="submit" aria-label="Bắt đầu đọc" title="Bắt đầu đọc">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path
+              d="M3.5 5.5c3.3-.9 6-.4 8.5 1.2v12c-2.5-1.6-5.2-2.1-8.5-1.2v-12Zm17 0c-3.3-.9-6-.4-8.5 1.2v12c2.5-1.6 5.2-2.1 8.5-1.2v-12Z" />
+          </svg>
+        </button>
+      </form>
+    </main>
+
+    <main class="reader-screen" id="readerScreen" hidden>
+      <section class="reader-panel" aria-label="Sách">
+        <div class="book-stage" id="bookStage" aria-label="Kéo mép sách để lật trang" tabindex="0"></div>
+      </section>
+
+      <div class="reader-actions" data-corner="bottom-right">
+        <div class="action-menu" id="actionMenu" hidden>
+          <button class="action-toggle" id="furiganaButton" type="button" aria-label="Bật hoặc tắt Furigana"
+            title="Furigana" aria-pressed="true">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path
+                d="M3.5 5.5c3.3-.9 6-.4 8.5 1.2v12c-2.5-1.6-5.2-2.1-8.5-1.2v-12Zm17 0c-3.3-.9-6-.4-8.5 1.2v12c2.5-1.6 5.2-2.1 8.5-1.2v-12Z" />
+            </svg>
+          </button>
+          <button class="action-toggle" id="vocabButton" type="button" aria-label="Bật hoặc tắt từ vựng" title="Từ vựng"
+            aria-pressed="true">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="m8 4 11 2-2 11L6 15 8 4Z" />
+              <path d="m5 8-2 9 10 3" />
+              <circle cx="13.5" cy="9.5" r="1" />
+            </svg>
+          </button>
+          <div class="font-action">
+            <button id="decreaseFont" type="button" aria-label="Giảm cỡ chữ" title="Giảm cỡ chữ">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M5 12h14" />
+              </svg>
+            </button>
+            <span class="font-value" id="fontValue">26 px</span>
+            <button id="increaseFont" type="button" aria-label="Tăng cỡ chữ" title="Tăng cỡ chữ">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M12 5v14M5 12h14" />
+              </svg>
+            </button>
+          </div>
+          <button class="edit-action" id="editText" type="button" aria-label="Sửa văn bản" title="Sửa văn bản">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="m14 5 5 5M4 20l4.2-.8L19 8.4a2.1 2.1 0 0 0-3-3L5.2 16.2 4 20Z" />
+            </svg>
+          </button>
+        </div>
+        <button class="fab" id="menuButton" type="button" aria-label="Mở menu, kéo để di chuyển"
+          title="Kéo để di chuyển" aria-expanded="false" aria-controls="actionMenu">
+          <svg class="menu-icon-open" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M4 6h16M4 12h16M4 18h16" />
+          </svg>
+          <svg class="menu-icon-close" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="m6 6 12 12M18 6 6 18" />
+          </svg>
+        </button>
+      </div>
+    </main>
+  </div>
+
+  <script src="./assets/vendor/kuroshiro/kuroshiro.min.js"></script>
+  <script src="./assets/vendor/kuroshiro-analyzer-kuromoji/kuroshiro-analyzer-kuromoji.min.js"></script>
+  <script src="./app.js"></script>
+</body>
+
+</html>
